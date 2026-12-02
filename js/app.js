@@ -462,13 +462,13 @@ function render(){
   const app = document.getElementById('app');
   if(!S.ready){ app.innerHTML = '<div class="wrap"><p class="muted" style="padding:40px 0">Carregando…</p></div>'; return; }
   if(!S.config){ app.innerHTML = S.view==='cliente' ? viewNotReady() : viewOnboarding(); renderModal(); return; }
-  if(S.view==='cliente'){ app.innerHTML = viewCliente(); renderModal(); return; }
+  if(S.view==='cliente'){ app.innerHTML = viewCliente() + '<div class="wrap" style="max-width:560px">'+creditoBloco()+'</div>'; renderModal(); return; }
   let body = '';
   if(S.view==='agenda') body = viewAgenda();
   else if(S.view==='clientes') body = viewClientes();
   else if(S.view==='clube') body = viewClube();
   else if(S.view==='config') body = viewConfig();
-  app.innerHTML = header() + '<main><div class="wrap">'+body+'</div></main>' + (S.view==='config' ? saveBar() : '');
+  app.innerHTML = header() + '<main><div class="wrap">'+body+'</div></main>' + (S.view==='config' ? '<div style="height:90px"></div>' : '<div class="wrap">'+creditoBloco()+'</div>') + (S.view==='config' ? saveBar() : '');
   renderModal();
 }
 function storageLine(){
@@ -508,6 +508,7 @@ function viewOnboarding(){
   credito()+
   '</div></div></main>';
 }
+function creditoBloco(){ return '<footer class="credito"><span>Sistema desenvolvido por <b>Ray Sousa</b></span><a class="btn btn-sm" href="https://raysousa99.github.io/portfolio/" target="_blank" rel="noopener">Ver portfólio →</a></footer>'; }
 function credito(){ return '<p class="muted tiny" style="margin:0;text-align:center">Projeto de portfólio desenvolvido por <a href="https://raysousa99.github.io/portfolio/" target="_blank" rel="noopener">Ray Sousa</a></p>'; }
 function viewNotReady(){
   return '<main><div class="wrap"><div class="empty"><h2>Agenda ainda não configurada</h2><p>O dono precisa configurar a barbearia primeiro.</p><a class="btn" href="#">Ir para o painel</a></div></div></main>';
